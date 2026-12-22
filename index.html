@@ -666,7 +666,7 @@ footer .to-top:hover{transform:translateY(-3px)}
   function showSkill(i){
     var s = skills[i];
     detailEl.classList.remove("swap"); void detailEl.offsetWidth; detailEl.classList.add("swap");
-    detailEl.innerHTML =
+    detailEl.innerHTML = "<h3>" + s.title + "</h3>" +
       '<div class="tags">' + s.tags.map(function(t){return "<span>"+t+"</span>";}).join("") + "</div>";
     Array.prototype.forEach.call(portsEl.children, function(p, j){
       p.classList.toggle("active", j === i);
