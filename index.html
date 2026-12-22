@@ -197,6 +197,50 @@ footer{margin-top:80px;border-top:1px dashed var(--line);padding:30px 0 42px;col
 .foot-in .mono{font-size:.8rem}
 .to-top{text-decoration:none;font-weight:700;color:var(--teal-deep)}
 
+/* ---------- motion language: warm human + ICT precise ---------- */
+:root{--ease-out:cubic-bezier(.16,1,.3,1);--ease-pop:cubic-bezier(.34,1.56,.64,1);--ease-move:cubic-bezier(.65,0,.35,1)}
+section{scroll-margin-top:86px}
+.progress{position:fixed;top:0;left:0;height:4px;width:0;z-index:80;background:linear-gradient(90deg,var(--teal),var(--amber-soft));border-radius:0 4px 4px 0;transition:width .12s linear}
+@keyframes heroIn{from{opacity:0;transform:translateY(30px);filter:blur(7px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes photoIn{from{opacity:0;transform:translateY(36px) scale(.96) rotate(1.2deg);clip-path:inset(12% 6% 12% 6% round 190px)}to{opacity:1;transform:none;clip-path:inset(0 0 0 0 round 190px 190px 22px 22px)}}
+@keyframes chipPop{0%{opacity:0;scale:.55}70%{opacity:1;scale:1.08}100%{opacity:1;scale:1}}
+@keyframes drawLine{from{stroke-dashoffset:340}to{stroke-dashoffset:0}}
+.hero .status-chip,.hero h1,.hero-role,.hero-p,.terminal,.hero-btns,.hero-note{animation:heroIn .85s var(--ease-out) both}
+.hero .status-chip{animation-delay:0s}.hero h1{animation-delay:.08s}.hero-role{animation-delay:.2s}
+.hero-p{animation-delay:.3s}.terminal{animation-delay:.42s}.hero-btns{animation-delay:.54s}.hero-note{animation-delay:.7s}
+h1 .u svg path{stroke-dasharray:340;stroke-dashoffset:340;animation:drawLine .8s var(--ease-out) .45s forwards}
+.photo-frame{animation:photoIn .95s var(--ease-out) .15s both}
+.photo-frame img{transition:transform 1.2s var(--ease-out)}
+.photo-side:hover .photo-frame img{transform:scale(1.035)}
+.node-chip{animation:chipPop .65s var(--ease-pop) both,floaty 5s ease-in-out infinite}
+.nc1{animation-delay:.6s,1.4s}.nc2{animation-delay:.72s,2s}.nc3{animation-delay:.84s,2.6s}.nc4{animation-delay:.96s,1.8s}
+.photo-caption{animation:heroIn .8s var(--ease-out) .95s both}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.reveal{opacity:0;transform:translateY(36px) scale(.985);filter:blur(6px);transition:opacity .85s var(--ease-out),transform .85s var(--ease-out),filter .85s var(--ease-out)}
+.reveal.in{opacity:1;transform:none;filter:blur(0)}
+.sec-tag{transition:transform .55s var(--ease-pop)}
+.sec-head.in .sec-tag{transform:rotate(-1.5deg) scale(1.06)}
+.btn{transition:transform .22s var(--ease-pop),box-shadow .22s var(--ease-out),background .22s}
+.btn:active{transform:scale(.96)}
+.port{transition:transform .28s var(--ease-pop),border-color .25s,background .25s,box-shadow .3s var(--ease-out)}
+.port:active{transform:scale(.96)}
+.port.active{transform:translateY(-4px) scale(1.015)}
+@keyframes detailSwap{from{opacity:0;transform:translateY(14px);filter:blur(4px)}to{opacity:1;transform:none;filter:blur(0)}}
+.port-detail.swap{animation:detailSwap .5s var(--ease-out)}
+.port-detail .tags span{transition:transform .25s var(--ease-pop),background .25s}
+.port-detail .tags span:hover{transform:translateY(-2px) rotate(-1deg);background:rgba(45,212,191,.14)}
+.route::after{content:"";position:absolute;left:11px;top:8px;width:3px;height:calc((100% - 16px)*var(--route-progress,0));background:linear-gradient(var(--amber),var(--teal));border-radius:3px;transition:height .25s linear}
+.hop::before{transition:transform .5s var(--ease-pop),box-shadow .5s}
+.hop.in::before{transform:scale(1.25)}
+.hop-card,.edu-card,.stat,.link-card{transition:transform .35s var(--ease-pop),box-shadow .35s var(--ease-out)}
+.hop-card:hover{transform:translateX(6px)}
+.edu-card:hover{transform:rotate(0) translateY(-6px)}
+.stat:hover{transform:rotate(0) translateY(-5px) scale(1.02)}
+.link-ico{transition:transform .4s var(--ease-pop)}
+.link-card:hover .link-ico{transform:rotate(-7deg) scale(1.08)}
+.sticky{transition:transform .45s var(--ease-pop)}
+.sticky:hover{transform:rotate(.6deg) translateY(-4px)}
+
 @media(max-width:920px){
   .hero-grid{grid-template-columns:1fr;gap:52px}
   .photo-side{width:min(350px,88%)}
@@ -211,13 +255,14 @@ footer{margin-top:80px;border-top:1px dashed var(--line);padding:30px 0 42px;col
   .switch-panel{padding:24px 18px}
 }
 @media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
+  *,*::before,*::after{animation-duration:.001s!important;animation-delay:0s!important;transition-duration:.001s!important;transition-delay:0s!important}
   html{scroll-behavior:auto}
   .reveal{opacity:1;transform:none}
 }
 </style>
 </head>
 <body>
+<div class="progress" id="progress" aria-hidden="true"></div>
 <header class="topbar">
   <div class="wrap topbar-in">
     <a class="logo" href="#top" aria-label="সোহেল সাজ্জাদ — হোম">
@@ -557,6 +602,7 @@ footer{margin-top:80px;border-top:1px dashed var(--line);padding:30px 0 42px;col
   var detailEl = document.getElementById("portDetail");
   function showSkill(i){
     var s = skills[i];
+    detailEl.classList.remove("swap"); void detailEl.offsetWidth; detailEl.classList.add("swap");
     detailEl.innerHTML = "<h3>" + s.title + "</h3><p>" + s.body + "</p>" +
       '<div class="tags">' + s.tags.map(function(t){return "<span>"+t+"</span>";}).join("") + "</div>";
     Array.prototype.forEach.call(portsEl.children, function(p, j){
@@ -575,6 +621,28 @@ footer{margin-top:80px;border-top:1px dashed var(--line);padding:30px 0 42px;col
     portsEl.appendChild(b);
   });
   showSkill(0);
+
+  /* stagger grouped reveals: 70ms cascade, capped */
+  [".stats .stat", ".edu-grid .edu-card", ".link-cards .link-card", ".route .hop"].forEach(function(sel){
+    document.querySelectorAll(sel).forEach(function(el, i){
+      el.style.transitionDelay = Math.min(i * 70, 350) + "ms";
+    });
+  });
+
+  /* scroll progress + route line fill */
+  var progress = document.getElementById("progress");
+  var route = document.querySelector(".route");
+  function onScroll(){
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + "%";
+    if (route) {
+      var r = route.getBoundingClientRect();
+      var p = (window.innerHeight * 0.72 - r.top) / r.height;
+      route.style.setProperty("--route-progress", Math.max(0, Math.min(1, p)).toFixed(3));
+    }
+  }
+  window.addEventListener("scroll", onScroll, {passive:true});
+  onScroll();
 
   /* reveal on scroll */
   var io = new IntersectionObserver(function(entries){
