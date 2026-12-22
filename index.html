@@ -11,7 +11,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b5e57'/%3E%3Ccircle cx='20' cy='20' r='5' fill='%23f2b33d'/%3E%3Ccircle cx='46' cy='26' r='5' fill='%23fff7e8'/%3E%3Ccircle cx='30' cy='47' r='5' fill='%23fff7e8'/%3E%3Cpath d='M20 20 46 26 30 47 20 20' stroke='%23fff7e8' stroke-width='3' fill='none'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;600;700;800&family=Hind+Siliguri:wght@300;400;500;600;700&family=Galada&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Galada&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --paper:#f7f2e7; --paper2:#fffaf0; --ink:#182338; --ink-soft:#46536b;
@@ -22,7 +22,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{
-  font-family:"Hind Siliguri",sans-serif;color:var(--ink);background:var(--paper);
+  font-family:system-ui,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif;color:var(--ink);background:var(--paper);
   background-image:linear-gradient(rgba(13,148,136,.055) 1px,transparent 1px);
   background-size:100% 34px;line-height:1.75;overflow-x:hidden;
 }
@@ -36,7 +36,7 @@ a{color:inherit}
 /* ---------- top bar ---------- */
 .topbar{position:sticky;top:0;z-index:50;background:rgba(247,242,231,.9);backdrop-filter:blur(10px);border-bottom:1px dashed var(--line)}
 .topbar-in{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 0}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Baloo Da 2";font-weight:800;font-size:1.15rem}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:system-ui,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif;font-weight:800;font-size:1.15rem}
 .logo-badge{width:38px;height:38px;border-radius:11px;background:var(--teal-deep);display:grid;place-items:center;flex:0 0 auto}
 .logo small{display:block;font-family:"JetBrains Mono";font-size:.62rem;font-weight:600;letter-spacing:.14em;color:var(--teal-deep);line-height:1}
 nav{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
@@ -52,7 +52,7 @@ nav a.cta:hover{background:var(--teal-deep);color:#fff}
 .status-chip{display:inline-flex;align-items:center;gap:9px;background:var(--paper2);border:1.5px solid var(--ink);border-radius:999px;padding:5px 14px 5px 10px;font-family:"JetBrains Mono";font-size:.78rem;font-weight:600;box-shadow:3px 3px 0 var(--ink);transform:rotate(-1deg)}
 .led{width:10px;height:10px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.55);animation:pulse 2s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 9px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
-h1{font-family:"Baloo Da 2";font-weight:800;font-size:clamp(2.7rem,7vw,4.6rem);line-height:1.12;margin:20px 0 6px}
+h1{letter-spacing:-.01em;font-family:system-ui,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif;font-weight:800;font-size:clamp(2.7rem,7vw,4.6rem);line-height:1.12;margin:20px 0 6px}
 h1 .u{position:relative;white-space:nowrap}
 h1 .u svg{position:absolute;left:0;bottom:-.12em;width:100%;height:.28em}
 .hero-role{font-size:clamp(1.15rem,2.6vw,1.45rem);font-weight:600;color:var(--teal-deep)}
@@ -99,7 +99,7 @@ h1 .u svg{position:absolute;left:0;bottom:-.12em;width:100%;height:.28em}
 section{padding:74px 0 10px;position:relative}
 .sec-head{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:8px}
 .sec-tag{font-family:"JetBrains Mono";font-size:.8rem;font-weight:700;color:#fff;background:var(--teal-deep);padding:3px 12px;border-radius:7px;transform:rotate(-1.5deg)}
-h2{font-family:"Baloo Da 2";font-weight:800;font-size:clamp(1.9rem,4.4vw,2.7rem);line-height:1.2}
+h2{font-family:system-ui,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif;font-weight:800;font-size:clamp(1.9rem,4.4vw,2.7rem);line-height:1.2}
 .sec-sub{color:var(--ink-soft);max-width:44rem;margin-bottom:34px}
 .sec-note{font-size:1.3rem;color:var(--red);transform:rotate(-1.4deg)}
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
@@ -117,7 +117,7 @@ h2{font-family:"Baloo Da 2";font-weight:800;font-size:clamp(1.9rem,4.4vw,2.7rem)
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px}
 .stat{background:var(--paper2);border:2px solid var(--ink);border-radius:16px;padding:20px 16px;text-align:center;box-shadow:5px 5px 0 rgba(24,35,56,.18)}
 .stat:nth-child(odd){transform:rotate(-.8deg)} .stat:nth-child(even){transform:rotate(.8deg)}
-.stat .num{font-family:"Baloo Da 2";font-weight:800;font-size:2.1rem;color:var(--teal-deep);line-height:1.15}
+.stat .num{font-family:system-ui,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif;font-weight:800;font-size:2.1rem;color:var(--teal-deep);line-height:1.15}
 .stat .lbl{font-size:.92rem;color:var(--ink-soft);font-weight:600}
 
 /* skills switch */
@@ -127,7 +127,7 @@ h2{font-family:"Baloo Da 2";font-weight:800;font-size:clamp(1.9rem,4.4vw,2.7rem)
 .switch-top .mono{font-size:.82rem;color:#8fb8d8;letter-spacing:.1em}
 .switch-top .power{display:flex;align-items:center;gap:8px;font-family:"JetBrains Mono";font-size:.8rem;color:#7ee2c0}
 .ports{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.port{background:var(--dark2);border:1.5px solid rgba(148,197,255,.28);border-radius:14px;padding:16px 12px 13px;cursor:pointer;text-align:center;color:#e7eefc;font-family:"Hind Siliguri";transition:.2s;min-height:104px}
+.port{background:var(--dark2);border:1.5px solid rgba(148,197,255,.28);border-radius:14px;padding:16px 12px 13px;cursor:pointer;text-align:center;color:#e7eefc;font-family:system-ui,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif;transition:.2s;min-height:104px}
 .port:hover{border-color:#2dd4bf;transform:translateY(-3px)}
 .port.active{border-color:var(--amber-soft);background:#1a2c4a;box-shadow:0 0 0 2px rgba(242,179,61,.35),0 10px 24px rgba(0,0,0,.35)}
 .port .jack{display:block;width:40px;height:32px;margin:0 auto 9px;border:2px solid rgba(148,197,255,.5);border-radius:6px;position:relative;background:#0a1220}
@@ -140,7 +140,7 @@ h2{font-family:"Baloo Da 2";font-weight:800;font-size:clamp(1.9rem,4.4vw,2.7rem)
 .port .pname{font-weight:700;font-size:1rem;line-height:1.35}
 .port .pno{font-family:"JetBrains Mono";font-size:.68rem;color:#8fb8d8;letter-spacing:.12em}
 .port-detail{position:relative;margin-top:22px;background:rgba(255,250,240,.06);border:1px dashed rgba(148,197,255,.4);border-radius:16px;padding:22px 24px;min-height:128px}
-.port-detail h3{font-family:"Baloo Da 2";font-size:1.45rem;color:var(--amber-soft);margin-bottom:5px}
+.port-detail h3{font-family:system-ui,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif;font-size:1.45rem;color:var(--amber-soft);margin-bottom:5px}
 .port-detail p{color:#c6d4ee;max-width:52rem}
 .port-detail .tags{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
 .port-detail .tags span{font-family:"JetBrains Mono";font-size:.74rem;border:1px solid rgba(45,212,191,.5);color:#7ee2c0;padding:3px 10px;border-radius:999px}
@@ -157,7 +157,7 @@ h2{font-family:"Baloo Da 2";font-weight:800;font-size:clamp(1.9rem,4.4vw,2.7rem)
 .hop-meta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:4px}
 .hop-meta .mono{font-size:.74rem;font-weight:700;letter-spacing:.12em;color:var(--teal-deep)}
 .hop-meta .when{font-family:"JetBrains Mono";font-size:.8rem;background:rgba(217,119,6,.14);color:#92400e;padding:2px 11px;border-radius:999px;font-weight:600}
-.hop h3{font-family:"Baloo Da 2";font-size:1.5rem;font-weight:800;line-height:1.3}
+.hop h3{font-family:system-ui,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif;font-size:1.5rem;font-weight:800;line-height:1.3}
 .hop .org{font-weight:700;color:var(--teal-deep);margin-bottom:6px}
 .hop p{color:var(--ink-soft)}
 .now-flag{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:.85rem;padding:2px 13px;border-radius:999px;transform:rotate(-2deg);margin-left:8px;vertical-align:middle}
@@ -168,7 +168,7 @@ h2{font-family:"Baloo Da 2";font-weight:800;font-size:clamp(1.9rem,4.4vw,2.7rem)
 .edu-card:nth-child(1){transform:rotate(-1deg)} .edu-card:nth-child(2){transform:rotate(.7deg)} .edu-card:nth-child(3){transform:rotate(-.5deg)}
 .edu-card .tape{top:-13px;left:26px;transform:rotate(-4deg);width:78px;height:23px}
 .edu-card .mono{font-size:.74rem;font-weight:700;letter-spacing:.12em;color:var(--amber)}
-.edu-card h3{font-family:"Baloo Da 2";font-size:1.4rem;font-weight:800;line-height:1.35;margin:5px 0 3px}
+.edu-card h3{font-family:system-ui,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif;font-size:1.4rem;font-weight:800;line-height:1.35;margin:5px 0 3px}
 .edu-card .where{font-weight:600;color:var(--teal-deep)}
 .edu-card p{color:var(--ink-soft);font-size:.98rem;margin-top:7px}
 .edu-card .grade{display:inline-block;margin-top:13px;font-family:"JetBrains Mono";font-weight:700;font-size:.85rem;border:2px dashed var(--teal);color:var(--teal-deep);padding:3px 13px;border-radius:999px;transform:rotate(-1.5deg)}
@@ -178,7 +178,7 @@ h2{font-family:"Baloo Da 2";font-weight:800;font-size:clamp(1.9rem,4.4vw,2.7rem)
 .link-card{display:flex;gap:18px;align-items:center;text-decoration:none;background:var(--paper2);border:2px solid var(--ink);border-radius:20px;padding:24px;box-shadow:6px 6px 0 rgba(24,35,56,.15);transition:.18s}
 .link-card:hover{transform:translate(-2px,-2px) rotate(-.4deg);box-shadow:9px 9px 0 rgba(13,148,136,.35)}
 .link-ico{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;flex:0 0 auto}
-.link-card h3{font-family:"Baloo Da 2";font-size:1.35rem;font-weight:800;line-height:1.3}
+.link-card h3{font-family:system-ui,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif;font-size:1.35rem;font-weight:800;line-height:1.3}
 .link-card p{color:var(--ink-soft);font-size:.97rem}
 .link-card .go{margin-left:auto;font-size:1.5rem;color:var(--teal-deep);font-weight:800}
 .contact-box{background:var(--teal-deep);color:#eafff8;border-radius:26px;padding:46px 40px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
